@@ -1,0 +1,147 @@
+{
+  "info": {
+    "name": "GSSoC University Analytics API",
+    "description": "Complete API collection for the GSSoC University Analytics backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Universities",
+      "item": [
+        {
+          "name": "List Universities",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/universities"
+          }
+        },
+        {
+          "name": "Rai University",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/university/rai"
+          }
+        },
+        {
+          "name": "Swaminarayan University",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/university/swaminarayan"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Compare Universities",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/compare"
+          }
+        },
+        {
+          "name": "Get Stats",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/stats"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Participants",
+      "item": [
+        {
+          "name": "Top Contributors (All)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/top-contributors?limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "top-contributors"],
+              "query": [
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Top Contributors (Rai)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/top-contributors?university=rai&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "top-contributors"],
+              "query": [
+                { "key": "university", "value": "rai" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Top Contributors (Swaminarayan)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/top-contributors?university=swaminarayan&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "top-contributors"],
+              "query": [
+                { "key": "university", "value": "swaminarayan" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search by Name",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/search?name=Rachit",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [
+                { "key": "name", "value": "Rachit" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sync",
+      "item": [
+        {
+          "name": "Trigger Manual Sync",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/sync"
+          }
+        }
+      ]
+    }
+  ]
+}
